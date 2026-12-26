@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,viewport-fit=cover"><title>B. Panel</title>
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2);font-weight:1 1000}
+:root{--panel:#1c1d1e;--key:#34373a;--print:#f1f2ef;--dim:#a9adab;--lcd:#b7c2ab;--seg:#161b14;--rh:#f0c24b;--lh:#8cc3d6;--l:59px;--r:59px}
+*{box-sizing:border-box}body{margin:0;background:var(--panel);color:var(--print);font:500 17px/1.3 Sofia}
+button{all:unset;box-sizing:border-box;cursor:pointer}
+#play{height:100vh;display:grid;grid-template:1fr 32.5%/1fr 158px;column-gap:14px}
+#lcd{background:var(--lcd);color:var(--seg);margin:10px 0 10px var(--l);display:grid;grid-template-columns:66px 1fr;border-radius:3px}
+#read{padding:9px 0 9px 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:600;line-height:1.1}
+#read svg{display:block;margin-top:4px}#score{position:relative}#score svg{display:block}
+#pad{margin:10px var(--r) 10px 0;width:calc(158px - 0px);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px;padding-right:0}
+#play{grid-template-columns:1fr calc(158px + var(--r))}
+#pad button{background:var(--key);border-radius:3px;display:grid;place-content:center;text-align:center;font-weight:600;font-size:16px;line-height:1.05;position:relative}
+#pad .w{grid-column:span 2}#pad .hit{background:var(--print);color:var(--panel);font-size:19px}
+#pad .on::before{content:"";position:absolute;top:6px;left:50%;width:18px;height:3px;margin-left:-9px;background:var(--print)}
+#keys{grid-column:1/3;border-top:3px solid #000}#keys svg{display:block}
+@media(max-width:700px){:root{--l:10px;--r:10px}#play{grid-template-columns:1fr 146px;column-gap:8px}#pad{width:auto}#lcd{grid-template-columns:54px 1fr}#read{padding-left:7px}}
+#home{display:none;padding:66px 20px 0;height:100vh;overflow:hidden;position:relative}
+#scr{background:var(--lcd);color:var(--seg);border-radius:3px;padding:16px 16px 8px}
+#scr p{margin:0;font-weight:600}#scr h1{font:700 37px/1.02 Sofia;margin:3px 0 0}#snip{position:relative;height:112px;margin:12px -4px 0}
+.go{background:var(--print);color:var(--panel);border-radius:3px;height:62px;width:100%;margin-top:12px;text-align:center;font:700 21px Sofia}
+#home h2{font:700 19px Sofia;margin:24px 0 6px}
+.row{display:flex;justify-content:space-between;min-height:38px;align-items:center;border-bottom:1px solid #4a4e51;font-size:18px}
+.list{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;font-size:17px}.list div{min-height:44px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #3a3d40;white-space:nowrap}.list b{width:20px;color:var(--dim);font-weight:600}.list .now{background:var(--print);color:var(--panel);margin:0 -8px;padding:0 8px;border-radius:3px}.list .now b{color:inherit}
+nav{position:absolute;inset:auto 0 0;height:84px;padding:0 20px 34px;background:#111213;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:600;font-size:18px}nav button{display:grid;place-content:center;color:var(--dim)}nav .on{color:var(--print);box-shadow:inset 0 3px var(--print)}
+@media(orientation:portrait){#play{display:none}#home{display:block}}
+</style>
+<main id="play"><div id="lcd"><div id="read"><div>Compás<div data-seg=" 1"></div></div><div>Tempo<div data-seg="60"></div></div><div>Te<br>espero</div></div><div id="score"></div></div>
+<div id="pad"><button>Salir</button><button>Escuchar</button><button class="on">Dedos</button><button class="on">Notas</button><button>Las dos<br>manos</button><button>Repetir<br>1–2</button><button class="w hit">Seguir</button></div>
+<div id="keys"></div></main>
+<main id="home"><div id="scr"><p>Leer partitura, lección 6</p><h1>Himno a la Alegría</h1><div id="snip"></div></div><button class="go">Empezar</button>
+<h2>Hoy, 20 minutos</h2><div class="row"><span>Repasa los saltos en clave de Fa</span><span>2 min</span></div><div class="row"><span>Himno, mano derecha</span><span>8 min</span></div><div class="row"><span>Himno, mano izquierda</span><span>10 min</span></div>
+<h2>Módulos</h2><div class="list" id="mods"></div>
+<nav><button class="on">Hoy</button><button>Curso</button><button>Ajustes</button></nav></main>
+<script src="https://cdn.jsdelivr.net/npm/vexflow@5.12.0/build/cjs/vexflow-bravura.js"></script><script src="mock.js"></script>
+<script>
+const SEG={0:'abcdef',1:'bc',6:'acdefg',' ':''};
+const P={a:'M4 1h16l-3 4H7z',d:'M7 37h10l3 4H4z',g:'M6 19h12l2 2-2 2H6l-2-2z',f:'M2 3l4 4v10l-3 2-1-1z',e:'M2 24l1-1 3 2v10l-4 4z',b:'M22 3l-4 4v10l3 2 1-1z',c:'M22 24l-1-1-3 2v10l4 4z'};
+document.querySelectorAll('[data-seg]').forEach(e=>{const v=svgEl(e,'svg',{width:46,height:34,viewBox:'0 0 56 42'});[...e.dataset.seg].forEach((ch,i)=>{const g=svgEl(v,'g',{transform:`translate(${i*28} 0)`});for(const k in P)svgEl(g,'path',{d:P[k],fill:'#161b14',opacity:SEG[ch].includes(k)?1:.09})})});
+document.getElementById('mods').innerHTML=['Tu piano','Ritmo','Leer partitura','Las dos manos','Acordes','Escalas','Expresión','Acompañar'].map((m,i)=>`<div class="${i==2?'now':''}"><b>${i+1}</b>${m}</div>`).join('');
+document.fonts.load('700 20px Sofia').then(()=>document.fonts.load('30px Bravura')).then(()=>document.fonts.ready).then(()=>{
+ const S={ink:'#161b14',rh:'#161b14',lh:'#161b14',onRh:'#b7c2ab',onLh:'#b7c2ab',font:'Sofia'};
+ if(innerWidth<innerHeight){drawScore(document.getElementById('snip'),{...S,scale:1.25,both:false,y:24,gap:0,fingers:false});return}
+ const small=innerWidth<700,sc=document.getElementById('score'),s=small?1.05:1.2,h=sc.clientHeight;
+ const g=drawScore(sc,{...S,scale:s,both:true,names:true,now:2,y:38/s,gap:(h-38-80*s-38)/s});
+ const n=g.notes.find(n=>n.hand==='rh'&&n.bar===0&&n.j===2);
+ // LCD cursor: a block of darkened segments behind the beat
+ const cur=svgEl(g.svg,'rect',{x:n.x-19,y:g.top-1,width:38,height:g.bB-g.top+2,fill:'#161b14',opacity:.17});g.svg.prepend(cur);
+ drawKeys(document.getElementById('keys'),{rh:'#f0c24b',lh:'#8cc3d6',onRh:'#161616',onLh:'#161616',font:'Sofia',first:48,last:small?71:72,pad:0,now:2,tipBg:'#f4f4f1',tipLine:'#55595c',tipInk:'#1c1d1e',
+  white:(v,x,w,H,hot)=>{svgEl(v,'rect',{x:x+1,y:hot?0:-4,width:w-2,height:hot?H:H-3,rx:3,fill:'#f4f4f1'});if(hot)svgEl(v,'rect',{x:x+1,y:H-8,width:w-2,height:8,fill:hot==='rh'?'#f0c24b':'#8cc3d6'})},
+  black:(v,x,w,h)=>svgEl(v,'rect',{x,y:-4,width:w,height:h+4,rx:3,fill:'#111213'})});
+});
+</script></html>
