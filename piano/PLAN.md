@@ -144,7 +144,7 @@ Note shapes appear, still without a staff.
 - **Für Elise and the Bach prelude are written in eighth notes.** The originals use sixteenths, which belong to Module 11, and he can take 9, 10 and 11 in any order. Same music, larger note values.
 - **Module 11 teaches seventh chords from zero** even though Module 10 introduces one, for the same reason. If he already did 10.4, it opens as a short review.
 - **Gymnopédie and the prelude are rearranged** so everything connects with the fingers. The original left-hand leaps do not work on this keyboard.
-- **Pieces come back.** Himno appears in 5 lessons, Amazing Grace in 3, Largo in 3. Hearing the same tune get richer shows progress better than any score.
+- **Pieces come back.** Himno appears in 4 lessons, Amazing Grace in 3, Largo in 3. Hearing the same tune get richer shows progress better than any score.
 - **Added to your list, all public domain:** Largo (Dvořák, 1893), Joy to the World (Mason, 1830s), the Allegretto (Beethoven, 1812) and Mozart's K. 545. I will confirm the source of each tune before arranging it, *When the Saints* especially.
 
 ## 2. Technical plan
